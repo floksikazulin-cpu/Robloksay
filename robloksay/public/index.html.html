@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Game Platform</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Header -->
+    <div class="header">
+        <div class="logo">🎮 MyGame</div>
+        <div class="nav-buttons">
+            <button id="btnStudio" class="btn-primary hidden">🛠️ Студия</button>
+            <button id="btnLogout" class="btn-primary hidden">Выйти</button>
+            <button id="btnLogin" class="btn-primary">Войти</button>
+            <button id="btnRegister" class="btn-primary">Регистрация</button>
+        </div>
+    </div>
+
+    <!-- Auth Section -->
+    <div id="authSection" class="container">
+        <div class="auth-container">
+            <h2 id="authTitle">Вход</h2>
+            <form id="authForm">
+                <div class="form-group">
+                    <label>Имя пользователя</label>
+                    <input type="text" id="username" required>
+                </div>
+                <div class="form-group">
+                    <label>Пароль</label>
+                    <input type="password" id="password" required>
+                </div>
+                <button type="submit" class="btn-primary" style="width: 100%; padding: 12px;">Продолжить</button>
+            </form>
+            <p style="text-align: center; margin-top: 15px;">
+                <a href="#" id="toggleAuth">Нет аккаунта? Зарегистрироваться</a>
+            </p>
+        </div>
+    </div>
+
+    <!-- Games Section -->
+    <div id="gamesSection" class="container hidden">
+        <h2 style="color: white; margin-bottom: 20px;">🎮 Популярные игры</h2>
+        <div class="games-grid" id="gamesGrid"></div>
+    </div>
+
+    <!-- Game Play Section -->
+    <div id="gamePlaySection" class="container hidden">
+        <h2 style="color: white; text-align: center;" id="gameTitle">Игра</h2>
+        <canvas id="gameCanvas" width="800" height="600"></canvas>
+        
+        <!-- Chat -->
+        <div class="chat-container">
+            <div class="chat-messages" id="chatMessages"></div>
+            <div class="chat-input">
+                <input type="text" id="chatInput" placeholder="Написать сообщение...">
+                <button id="btnSend">Отправить</button>
+            </div>
+        </div>
+        
+        <button id="btnBackToGames" class="btn-primary" style="margin-top: 20px;">← Назад к играм</button>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>

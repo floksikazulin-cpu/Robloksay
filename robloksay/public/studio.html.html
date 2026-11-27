@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Game Studio - Редактор</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        .studio-container {
+            background: white;
+            border-radius: 10px;
+            padding: 20px;
+            margin-top: 20px;
+        }
+        
+        .toolbar {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 20px;
+            flex-wrap: wrap;
+        }
+        
+        .tool-btn {
+            padding: 10px 20px;
+            border: 2px solid #ddd;
+            background: white;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        
+        .tool-btn.active {
+            background: #667eea;
+            color: white;
+            border-color: #667eea;
+        }
+        
+        .properties-panel {
+            background: #f5f5f5;
+            padding: 15px;
+            border-radius: 5px;
+            margin-top: 20px;
+        }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <div class="logo">🛠️ Game Studio</div>
+        <div class="nav-buttons">
+            <button id="btnSave" class="btn-primary">💾 Сохранить</button>
+            <button id="btnTest" class="btn-primary">▶️ Тестировать</button>
+            <button id="btnBack" class="btn-primary">← Назад</button>
+        </div>
+    </div>
+
+    <div class="container">
+        <div class="studio-container">
+            <h2>Создание уровня</h2>
+            
+            <div class="form-group">
+                <label>Название игры</label>
+                <input type="text" id="gameTitle" placeholder="Моя крутая игра">
+            </div>
+            
+            <div class="toolbar">
+                <button class="tool-btn active" data-tool="platform">🟫 Платформа</button>
+                <button class="tool-btn" data-tool="player">👤 Игрок</button>
+                <button class="tool-btn" data-tool="enemy">👾 Враг</button>
+                <button class="tool-btn" data-tool="coin">🪙 Монета</button>
+                <button class="tool-btn" data-tool="erase">❌ Стереть</button>
+            </div>
+            
+            <canvas id="editorCanvas" width="800" height="600" style="border: 2px solid #ddd; cursor: crosshair;"></canvas>
+            
+            <div class="properties-panel">
+                <h3>Инструкция:</h3>
+                <p>• Выберите инструмент и кликайте на поле для размещения объектов</p>
+                <p>• Платформы - это блоки, по которым можно ходить</p>
+                <p>• Игрок - начальная позиция персонажа</p>
+                <p>• Враги двигаются автоматически</p>
+                <p>• Монеты можно собирать для очков</p>
+            </div>
+        </div>
+    </div>
+
+    <script src="studio.js"></script>
+</body>
+</html>
